@@ -1,0 +1,518 @@
+:root {
+    --primary-color: #e74c3c;
+    --secondary-color: #2c3e50;
+    --light-color: #ecf0f1;
+    --dark-color: #34495e;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #c0392b;
+    --whatsapp-color: #25D366;
+    --whatsapp-dark: #128C7E;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: var(--dark-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+    color: white;
+    padding: 2.5rem 0;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(26, 24, 24, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--warning-color));
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    color: var(--secondary-color);
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 3px rgba(218, 19, 19, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+h1 i {
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.main-content {
+    padding: 3rem 0;
+    flex: 1;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-left: 5px solid var(--secondary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+    color: var(--secondary-color);
+    margin-bottom: 1.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--light-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.8rem;
+}
+
+.card h2 i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.card h3 {
+    margin: 1.8rem 0 1rem;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h3 i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.status-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 2.5rem;
+}
+
+.status-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border-top: 5px solid var(--secondary-color);
+    position: relative;
+}
+
+.status-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.status-card h3 {
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.status-value {
+    font-size: 3.2rem;
+    font-weight: bold;
+    margin: 1.2rem 0;
+    color: var(--dark-color);
+    font-family: 'Arial', sans-serif;
+    transition: all 0.3s;
+}
+
+.status-card p {
+    color: #666;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.alert {
+    background-color: #fff3cd;
+    border-left: 5px solid var(--warning-color);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    line-height: 1.5;
+}
+
+.alert i {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.alert-danger {
+    background-color: #fdecea;
+    border-left: 4px solid var(--danger-color);
+    color: var(--danger-color);
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+    animation: shake 0.5s ease-in-out;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-left: 5px solid var(--success-color);
+    color: var(--success-color);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2.2rem;
+    border: none;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.btn:hover {
+    background-color: var(--danger-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-whatsapp {
+    background-color: var(--whatsapp-color);
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--whatsapp-dark);
+}
+
+.btn-retry {
+    background-color: var(--warning-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-retry:hover {
+    background-color: #e67e22;
+}
+
+.earthquake-list {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 1.5rem 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.earthquake-list th, .earthquake-list td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.earthquake-list th {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 500;
+    position: sticky;
+    top: 0;
+    font-size: 1.1rem;
+}
+
+.earthquake-list th i {
+    margin-right: 8px;
+}
+
+.earthquake-list tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.earthquake-list tr:hover {
+    background-color: #f1f5f9;
+}
+
+.earthquake-list tr:last-child td {
+    border-bottom: none;
+}
+
+.magnitude {
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.magnitude.high {
+    color: var(--danger-color);
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+.magnitude.medium {
+    color: var(--warning-color);
+    background-color: rgba(243, 156, 18, 0.1);
+}
+
+#map {
+    height: 450px;
+    background-color: #eee;
+    border-radius: 10px;
+    margin: 1.8rem 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    z-index: 1;
+}
+
+.emergency-contacts {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 2rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.emergency-contacts ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.emergency-contacts li {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emergency-contacts strong {
+    color: var(--secondary-color);
+    min-width: 120px;
+    display: inline-block;
+}
+
+footer {
+    background-color: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 0;
+    margin-top: auto;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--warning-color));
+}
+
+footer p {
+    margin: 0.8rem 0;
+    font-size: 1rem;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Animaciones */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.alert-pulse {
+    animation: pulse 1.5s infinite;
+}
+
+/* Estilos para móviles */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+        padding: 0 15px;
+    }
+    
+    .card {
+        padding: 1.8rem;
+    }
+    
+    .status-value {
+        font-size: 2.8rem;
+    }
+    
+    .earthquake-list {
+        font-size: 0.95rem;
+    }
+    
+    .earthquake-list th, .earthquake-list td {
+        padding: 12px 15px;
+    }
+    
+    #map {
+        height: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    #map {
+        height: 200px !important;
+    }
+    
+    .earthquake-list th, .earthquake-list td {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .status-card {
+        padding: 1.5rem;
+    }
+    
+    .btn {
+        width: 100%;
+        padding: 1rem;
+    }
+    
+    .earthquake-list th, .earthquake-list td {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .earthquake-list th i {
+        display: none;
+    }
+}
+
+/* Estilos para marcadores del mapa */
+.earthquake-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.earthquake-marker.high {
+    background-color: #e74c3c;
+}
+
+.earthquake-marker.medium {
+    background-color: #f39c12;
+}
+
+/* Loader */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Estados para valores de estado */
+.status-value.alert {
+    color: #e74c3c;
+}
+
+.status-value.safe {
+    color: #27ae60;
+}
